@@ -1,0 +1,29 @@
+TITEL
+Zapfpistole: Warum du nach dem Klack aufhören solltest
+
+BESCHREIBUNG
+Klack. Der Tank ist voll. Und trotzdem drücken viele noch mal nach. In dieser Folge machen wir die Zapfpistole auf und zeigen, warum ein winziges Loch weiß, wann Schluss ist. Und warum Nachdrücken bei Benzinern teuer werden kann.
+
+Das 3D-Modell ist vereinfacht, die Bewegung der Membran ist stark übertrieben. Die Stimme ist KI-generiert.
+
+KAPITEL
+0:00 Klack
+0:32 So sieht es innen aus
+1:09 Das Loch
+2:08 Das Klack in Zeitlupe
+3:20 Warum es manchmal zu früh klackt
+4:05 In einen 50-Liter-Tank passen rund 60
+4:57 Der Aktivkohlefilter
+6:07 Und bei Diesel?
+6:41 Wer hat es erfunden?
+7:27 Was du mitnimmst
+
+QUELLEN
+Funktion, frühes Abschalten, Erfinder: https://www.auto-motor-und-sport.de/verkehr/unscheinbar-und-superwichtig-in-der-zapfpistole-das-geheimnis-des-kleinen-lochs/
+Aktivkohlefilter und Kosten: https://www.auto-motor-und-sport.de/tech-zukunft/warum-sie-ihr-auto-nie-zu-voll-tanken-sollten-teure-evap-schaeden-drohen/
+Luftpolster im Tank: https://www.eichbehoerde.sachsen.de/download/INFO_170-Mehr_getankt_als_in_den_Tank_passt.pdf
+Ausdehnung von Benzin: https://www.test.de/Tanken-im-Sommer-Nicht-zu-voll-machen-1558169-0/
+Rohrdurchmesser und Falschtanken: https://www.adac.de/rund-ums-fahrzeug/tanken-kraftstoff-antrieb/falsch-getankt
+Entstehungsgeschichte: https://www.mentalfloss.com/science/engineering/how-gas-pump-knows-when-shut
+
+#Tanken #Auto #Technik
