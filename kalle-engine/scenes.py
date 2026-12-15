@@ -118,7 +118,7 @@ def s2(c,t):
     ext(c,t,z,540,900,kx=560,face='grin',lh=(-95,-180),rh=(130,a-60),br=1)
 def s3(c,t):
     z=lerp(1.16,1.34,ease((t-6.56)/4)); hit=abs(math.sin((t-7.3)*9))*60 if 7.3<t<8.5 else 0
-    ext(c,t,z,lerp(470,420,ease((t-6.56)/4)),1010,signt=7.2,kx=620,face='grin' if t>8.6 else 'smile',look=(-.9,.2),lh=(-150,-260-hit) if t<8.6 else (-160,-300),rh=(110,-190),bl=-1)
+    ext(c,t,z,lerp(470,420,ease((t-6.56)/4)),1010,signt=7.2,kx=685,face='grin' if t>8.6 else 'smile',look=(-.9,.2),lh=(-165,-240-hit) if t<8.6 else (-150,-250),rh=(110,-190),bl=-1)
 def s4(c,t):
     u=t-10.5; street(c,t); c.save(); c.translate(250,0); facade(c,t); c.restore()
     for i in range(6):
