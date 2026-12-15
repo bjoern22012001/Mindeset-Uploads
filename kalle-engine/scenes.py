@@ -32,7 +32,7 @@ def register(c,x,y,s,val,drawer=0.,t=0.):
             rr(c,-165,-70,330,66+drawer*46,10,'#3A3F4C',9)
             if drawer>.3:
                 for i in range(4): rr(c,-148+i*76,-58,66,30+drawer*40,6,NOTE,6)
-        rr(c,-165,-150,330,120,16,RED,9)
+        rr(c,-165,-150,330,120,16,'#4C7FE0',9)
         for i in range(4):
             for j in range(2): rr(c,-140+i*50,-134+j*42,38,30,8,WHITE,5)
         rr(c,78,-134,66,72,10,GOLD,6)
@@ -84,8 +84,8 @@ def s1(c,t):
     for i in range(12):   # Geldregen
         r=random.Random(i*7); x=r.uniform(60,1020); y=(r.uniform(0,1200)+t*520)%1300-60
         note(c,x,y,150,math.sin(t*2+i)*.6)
-    figure(c,540,1245,1.28,t,face='grin',lh=(-150,-300+b),rh=(150,-300+b),lf=(-60,0),rf=(60,0),bob=b,look=(0,.1),bl=-1,br=1)
-    voucher(c,540,1245-300*1.28+b+40,620,math.sin(t*3)*.03)
+    figure(c,540,1245,1.16,t,face='grin',lh=(-150,-300+b),rh=(150,-300+b),lf=(-60,0),rf=(60,0),bob=b,look=(0,.1),bl=-1,br=1)
+    voucher(c,540,1245-300*1.16+b+84,600,math.sin(t*3)*.03)
     hook(c,t)
 def hook(c,t):
     rot=-.035
@@ -93,7 +93,7 @@ def hook(c,t):
         text(c,'WARUM LIEBEN LÄDEN',0,-34,112,WHITE,ol=13,maxw=860); text(c,'GUTSCHEINE?',0,132,176,GOLD,ol=16,maxw=860)
 def s1b(c,t):
     cafe(c,t); shelf(c,370,600,320); lamp(c,900,420,t)
-    figure(c,190,1120,1.05,t,face='smirk',look=(.9,.1),lh=(-100,-200),rh=(110,-200),legs=False)
+    figure(c,190,1120,.92,t,face='smirk',look=(.9,.1),lh=(-100,-200),rh=(110,-200),legs=False)
     counter(c)
     n=int(cl((t-2.1)/2.2)*9)
     register(c,770,985,1.05,f'+{n*50} €',cl((t-2.2)*4)*(.8+.2*math.sin(t*20)),t)
@@ -147,11 +147,11 @@ def s6(c,t):
         c.new_path(); c.arc(980,700,k,math.pi/2,math.pi); c.set_line_width(4); col(c,WHITE); c.stroke()
     counter(c,y=1096)
     # Kalle liegt auf dem Tresen
-    with at(c,330,1040,1.0,0):
+    with at(c,395,1040,1.0,0):
         rr(c,-250,-20,60,74,20,PINK,8)
         c.save(); c.translate(230,-12); c.rotate(-math.pi/2+.08); figure(c,0,0,.92,t,face='sleep',lh=(-70,-380),rh=(50,-230),lf=(-6,0),rf=(26,4),blink=False); c.restore()
     for i in range(3):
-        q=((t*.7+i/3)%1); text(c,'Z',110+q*120,840-q*230,60+q*60,WHITE,ol=8)
+        q=((t*.7+i/3)%1); text(c,'Z',190+q*120,840-q*230,60+q*60,WHITE,ol=8)
     k=pop(t,15.9)
     with at(c,540,330,k,-.03): rr(c,-370,-118,740,200,26,WHITE,11); text(c,'KAFFEES GEKOCHT: 0',0,24,104,INK,maxw=660)
 def cal(c,x,y,s,m,big=None,colr=RED):
@@ -171,7 +171,7 @@ def s7(c,t):
             q=cl((t-20.1-i*.1)/.4); note(c,245+(i-2)*14,lerp(300,845-i*22,q*q),190,(i-2)*.09)
     if t>22.2:
         with at(c,835,860,pop(t,22.25)): cup(c,-6,0,1.15,t)
-    x=lerp(330,600,ease((t-21.1)/1.3)); mv=21.1<t<22.4
+    x=lerp(500,580,ease((t-21.1)/1.3)); mv=21.1<t<22.4
     k=walk(t-21.1) if mv else dict(lh=(-120,-330) if 20.2<t<21.1 else (-95,-190),rh=(120,-330) if 20.2<t<21.1 else (95,-190),bl=-1 if 20.2<t<21.1 else 1,br=1 if 20.2<t<21.1 else -1)
     figure(c,x,G+30,.82,t,face='grin' if t>20.2 else 'smile',look=(-.8,-.5) if t<21.4 else (.8,-.4),**k)
 def table(c,x,y,items):
@@ -205,7 +205,7 @@ def s9(c,t):
     c.save(); rrp(c,x0,y,w,h,26); c.clip(); rect(c,x0,y,w*50/58*f,h,LIME); rect(c,x0+w*50/58,y,w*8/58*g,h,RED); c.restore(); rrp(c,x0,y,w,h,26); stroke(c,11); line(c,[(x0+w*50/58,y),(x0+w*50/58,y+h)],9,INK)
     if f>.5: text(c,'GUTSCHEIN 50 €',x0+w*25/58,y+128,82,WHITE,ol=7)
     k=pop(t,30.2)
-    figure(c,330,1330,.98,t,face='wow' if t<30.2 else 'grin',look=(.5,-.7),lh=(-110,-200),rh=(140,-400) if t>28.3 else (95,-190),br=1)
+    figure(c,330,1330,.74,t,face='wow' if t<30.2 else 'grin',look=(.5,-.7),lh=(-110,-200),rh=(140,-400) if t>28.3 else (95,-190),br=1)
     if t>30.3:
         for i in range(8): q=(t-30.3-i*.05);
         for i in range(8):
@@ -215,13 +215,13 @@ def s9(c,t):
         with at(c,845,1010,k,-.05): rr(c,-150,-105,300,190,26,RED,11); text(c,'+ 8 €',0,36,126,WHITE);
         line(c,[(900,832),(880,890)],12,INK)
 def s10(c,t):
-    cafe(c,t); lamp(c,120,560,t); lamp(c,960,560,t); trick(c,2,t,31.5,('MEHR ALS DER GUTSCHEIN',33.2))
+    cafe(c,t); lamp(c,110,560,t); trick(c,2,t,31.5,('MEHR ALS DER GUTSCHEIN',33.2))
     n=0
     it=[('cup',-210)]
     for k,(a,b) in {33.0:('cake',-70),33.45:('juice',60),33.9:('cake',190)}.items():
         if t>k: it.append((a,b)); n+=1
     guest(c,2,170,G+30,1.05,t,face='grin',look=(.8,.2),rh=(130,-260-40*abs(math.sin(t*5))),br=1)
-    figure(c,900,G+30,1.05,t,face='evil',look=(-.8,.1),lh=(-80+math.sin(t*16)*12,-235),rh=(-50-math.sin(t*16)*12,-225),br=1,bl=1)
+    figure(c,880,G+30,.96,t,face='evil',look=(-.8,.1),lh=(-80+math.sin(t*16)*12,-235),rh=(-50-math.sin(t*16)*12,-225),br=1,bl=1)
     table(c,540,1050,it)
     v=[50,54,58,63][n] if False else None
     if t>33:
@@ -276,9 +276,9 @@ def s13(c,t):
     if yr==2029:
         with at(c,560,330,pop(t,47.9),-.03): text(c,'GÜLTIG BIS ENDE 2029',0,30,108,GOLD,ol=13,maxw=880)
     else: text(c,'GUTSCHEIN AUS 2026',560,370,96,WHITE,ol=11,maxw=860)
-    figure(c,200,G+30,.95,t,face='smirk',look=(.7,-.5),lh=(-60,-195),rh=(135,-330),br=1)
+    figure(c,165,G+30,.8,t,face='smirk',look=(.7,-.5),lh=(-60,-195),rh=(135,-330),br=1)
 def s14(c,t):
-    cafe(c,t); shelf(c,560,600,420); lamp(c,200,420,t)
+    cafe(c,t); shelf(c,560,600,420); lamp(c,70,420,t)
     guest(c,3,880,G+40,1.0,t,face='sad' if t>50.4 else 'smile',look=(-.8,0),lh=(-150,-270),bl=-1)
     sh=math.sin(t*9)*.07*(t>50.2)
     figure(c,330,1150,1.15,t,face='flat' if t<51 else 'smirk',look=(.8+sh*8,0),headtilt=sh,lh=(-100,-200),rh=(165,-320),br=1,legs=False)
@@ -297,14 +297,14 @@ def s15(c,t):
         a=cl((t-54.9)/.15); rect(c,-200,-200,W+400,2400,'#0D1F1A',.62*a)
         n=1000*ease((t-55.0)/.75)
         with at(c,540,640,pop(t,54.95)): text(c,'20 MAL 50 €',0,-110,120,WHITE,ol=10); text(c,fmt(n)+' €',0,130,260,GOLD,ol=18,maxw=900)
-        figure(c,540,G+50,.86,t,face='grin',lh=(-150,-360),rh=(150,-360),bl=-1,br=1,bob=-abs(math.sin(t*7))*26)
+        figure(c,540,G+50,.7,t,face='grin',lh=(-150,-360),rh=(150,-360),bl=-1,br=1,bob=-abs(math.sin(t*7))*26)
         pill(c,'Beispielrechnung',540,250,WHITE,INK)
         if t>56.3:
             for i in range(14):
                 r=random.Random(i+40); q=((t-56.3)*.7+r.random())%1; coin(c,r.uniform(60,1020),-60+q*1500,36,math.cos(t*8+i))
         pill(c,'Beispielrechnung',540,250,WHITE,INK)
 def s16(c,t):
-    cafe(c,t); window(c,70,540,270,340,t); shelf(c,620,640,400); lamp(c,540,330,t)
+    cafe(c,t); window(c,70,540,270,340,t); shelf(c,620,640,400); lamp(c,920,330,t)
     figure(c,540,1150,1.2,t,face='smile',lh=(-110,-205),rh=(150,-300),br=1,legs=False,look=(.5,.1)); counter(c,y=1030); cup(c,540+150*1.2+10,1150-300*1.2+8,1.15,t)
 def s17(c,t):
     cafe(c,t); lamp(c,160,420,t); lamp(c,920,420,t)
@@ -323,8 +323,8 @@ def s18(c,t):
     u=out((t-63.45)/.4); y=lerp(1330,1150,u)
     c.save(); c.rectangle(-200,-200,W+400,1010+200-40); c.clip()
     pt=t>64.6
-    figure(c,540,y+60,1.3,t,face='wink' if 65.0<t<65.5 else 'grin',lh=(-160,-310+math.sin(t*4)*10),rh=(60 if pt else 130,-250 if pt else -300),bl=-1,br=-1 if pt else 1,legs=False)
-    voucher(c,540-160*1.3,y+60-330*1.3+math.sin(t*4)*13,330,-.16)
+    figure(c,540,y+60,1.1,t,face='wink' if 65.0<t<65.5 else 'grin',lh=(-160,-310+math.sin(t*4)*10),rh=(60 if pt else 130,-250 if pt else -300),bl=-1,br=-1 if pt else 1,legs=False)
+    voucher(c,540-160*1.1-30,y+60-330*1.1+40+math.sin(t*4)*13,330,-.16)
     c.restore()
     rr(c,170,1040,740,200,14,'#C98548',10); circ(c,540,1140,24,GOLD,8)
     with at(c,540,300,pop(t,64.7),-.03): text(c,'WELCHER LIEGT',0,-10,136,WHITE,ol=14,maxw=860); text(c,'BEI DIR?',0,158,170,GOLD,ol=16,maxw=860)

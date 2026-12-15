@@ -67,6 +67,64 @@ def ik(S,T,l1,l2,bend):
     a=math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)); b=math.atan2(dy,dx)+a*bend
     return (S[0]+math.cos(b)*l1,S[1]+math.sin(b)*l1),T
 
+
+STYLE='kasse'; HAND=RED
+LED='#7CFFD0'
+def kopf_kasse(c,t,face,look,bk):
+    """Kalles Kopf: rote Registrierkasse, LED-Augen, Kassenbon als Tolle."""
+    sw=math.sin(t*2.6)*7
+    # Bon-Tolle
+    c.new_path(); c.move_to(-34,-96); c.curve_to(-44,-150,-30+sw,-196,26+sw,-200); c.curve_to(70+sw,-202,92+sw,-172,74+sw,-150)
+    c.curve_to(66+sw,-164,44+sw,-168,36+sw,-150); c.curve_to(26,-130,30,-112,32,-96); c.close_path(); fs(c,WHITE,9)
+    for i,(a,b) in enumerate(((-18,14),(-16,16),(-8,20))): line(c,[(a+sw*.4*i/2,-116-i*20),(b+sw*.4*i/2,-116-i*20)],6,GREY)
+    # Kurbel
+    line(c,[(112,10),(146,10),(146,-34)],24,INK); line(c,[(112,10),(146,10),(146,-34)],9,'#C9D1DE'); circ(c,146,-48,19,GOLD,8)
+    # Gehäuse
+    c.new_path(); c.move_to(-98,-98); c.line_to(98,-98); c.curve_to(112,-98,116,-90,118,-78); c.line_to(128,74); c.curve_to(129,94,118,102,102,102); c.line_to(-102,102); c.curve_to(-118,102,-129,94,-128,74); c.line_to(-118,-78); c.curve_to(-116,-90,-112,-98,-98,-98); c.close_path(); fs(c,RED,10)
+    rrp(c,-84,-90,168,9,4); col(c,WHITE,.35); c.fill()
+    rr(c,-102,-72,204,92,20,'#0C2B2A',8)
+    lx,ly=look[0]*13,look[1]*8
+    for sx in(-1,1):
+        ex=sx*44+lx; ey=-26+ly
+        if bk or face=='sleep': line(c,[(ex-19,ey+6),(ex+19,ey+6)],11,LED)
+        elif face=='evil': text(c,'€',ex,ey+27,74,LED)
+        elif face=='wink' and sx>0: line(c,[(ex-17,ey-12),(ex+9,ey),(ex-17,ey+12)],11,LED)
+        elif face=='grin': c.new_path(); c.arc(ex,ey+14,22,math.pi*1.08,math.pi*1.92); stroke(c,13,LED)
+        elif face in('wow','shock'): c.new_path(); c.arc(ex,ey,25,0,7); col(c,LED); c.fill(); c.new_path(); c.arc(ex,ey,10,0,7); col(c,'#0C2B2A'); c.fill()
+        elif face=='smirk': rrp(c,ex-17,ey-8,34,30,10); col(c,LED); c.fill(); line(c,[(ex-21,ey-16+(5 if sx>0 else 0)),(ex+21,ey-16+(0 if sx>0 else 5))],8,LED)
+        elif face=='flat': rrp(c,ex-19,ey-7,38,16,6); col(c,LED); c.fill()
+        elif face=='sad': rrp(c,ex-14,ey-12,28,36,12); col(c,LED); c.fill(); line(c,[(ex-20,ey-18-sx*5),(ex+20,ey-18+sx*5)],8,LED)
+        else: rrp(c,ex-15,ey-22,30,46,14); col(c,LED); c.fill()
+    # Mund: Tasten als Zähne
+    if face in('grin','evil','wink'):
+        rr(c,-70,34,140,50,16,INK,0)
+        for i in range(4): rr(c,-60+i*31,42,26,33,6,GOLD if i==2 else WHITE,0)
+    elif face in('wow','shock'): rr(c,-28,34,56,52,22,INK,0); rr(c,-16,62,32,17,8,'#FF8FA3',0)
+    elif face=='smirk': c.new_path(); c.move_to(-34,64); c.curve_to(-8,74,22,68,46,44); stroke(c,11)
+    elif face=='flat': line(c,[(-34,60),(34,60)],11,INK)
+    elif face=='sad': c.new_path(); c.arc(0,88,34,math.pi*1.2,math.pi*1.8); stroke(c,11)
+    else: c.new_path(); c.arc(0,30,44,math.pi*.18,math.pi*.82); stroke(c,11)
+def kopf_schnauz(c,t,face,look,bk):
+    """Alternative: Schnauzbart, Riesennase, Pudelmütze."""
+    SK='#FFC7A1'; OR='#FF7A1F'
+    for sx in(-1,1): circ(c,sx*98,4,24,SK,9)
+    rr(c,-96,-96,192,200,86,SK,10)
+    c.new_path(); c.move_to(-106,-44); c.curve_to(-116,-150,-60,-206,10,-214); c.curve_to(76,-206,116,-150,106,-44); c.close_path(); fs(c,'#2E4FA8',10)
+    circ(c,16,-222,30,GOLD,9); rr(c,-118,-74,236,44,20,GOLD,9)
+    lx,ly=look[0]*14,look[1]*9
+    for sx in(-1,1):
+        ex=sx*38+lx; ey=-4+ly
+        if bk or face=='sleep': line(c,[(ex-14,ey+4),(ex+14,ey+4)],9,INK)
+        elif face=='wink' and sx>0: c.new_path(); c.arc(ex,ey+8,16,math.pi*1.1,math.pi*1.9); stroke(c,9)
+        else: circ(c,sx*38,-4,25 if face in('wow','shock') else 21,WHITE,7); c.new_path(); c.arc(ex,ey,10,0,7); col(c,INK); c.fill()
+    d={'evil':14,'smirk':8,'sad':-12}.get(face,0); u=-10 if face in('wow','shock') else 0
+    for sx in(-1,1): line(c,[(sx*62,-26+u-d*.3),(sx*16,-26+u+d)],15,INK)
+    if face in('grin','evil','wink'): c.new_path(); c.arc(0,62,36,0,math.pi); c.close_path(); fs(c,WHITE,8)
+    elif face in('wow','shock'): circ(c,0,82,17,'#8E1F1B',8)
+    b=math.sin(t*3)*3
+    c.new_path(); c.move_to(0,38); c.curve_to(40,30,92,50,118,18+b); c.curve_to(116,80,50,96,0,66); c.curve_to(-50,96,-116,80,-118,18+b); c.curve_to(-92,50,-40,30,0,38); c.close_path(); fs(c,OR,9)
+    c.save(); c.scale(1.25,1); circ(c,0,28,27,'#FF9E86',8); c.restore()
+
 def figure(c,x,y,s=1.,t=0.,lh=(-95,-190),rh=(95,-190),lf=(-42,0),rf=(42,0),face='smile',look=(0,0),body=WHITE,
            tie=True,lean=0.,bob=0.,blink=True,hat=None,scarf=None,bl=1,br=-1,headtilt=0.,flip=1,legs=True,hands_only=None):
     """Feet at (x,y). Hand/foot targets in local units."""
@@ -85,14 +143,19 @@ def figure(c,x,y,s=1.,t=0.,lh=(-95,-190),rh=(95,-190),lf=(-42,0),rf=(42,0),face=
         for p in limbs: line(c,p,LW+extra,color)
         line(c,[hip if legs else (hip[0],20),(sh[0],sh[1]+6)],62+extra,color)
         for p in arms: line(c,p,LW-4+extra,color)
-        for p in arms: c.new_sub_path(); c.arc(p[2][0],p[2][1],24+extra/2,0,7); col(c,color); c.fill()
+        hc=(HAND if tie and color!=INK else color)
+        for p in arms: c.new_path(); c.arc(p[2][0],p[2][1],27+extra/2,0,7); col(c,hc); c.fill()
+        if tie and legs:
+            for p in limbs: line(c,p[2:],LW+4+extra,hc)
     pas(17,INK); pas(0,body)
     if tie:
-        poly(c,[(sh[0]-17,sh[1]-8),(sh[0]+17,sh[1]-8),(sh[0]+9,sh[1]+16),(sh[0]-9,sh[1]+16)],RED,6)
-        poly(c,[(sh[0]-9,sh[1]+16),(sh[0]+9,sh[1]+16),(sh[0]+20-lean*.2,sh[1]+86),(sh[0]-lean*.25,sh[1]+112),(sh[0]-20-lean*.25,sh[1]+86)],RED,6)
+        poly(c,[(sh[0]-17,sh[1]-8),(sh[0]+17,sh[1]-8),(sh[0]+9,sh[1]+16),(sh[0]-9,sh[1]+16)],GOLD,6)
+        poly(c,[(sh[0]-9,sh[1]+16),(sh[0]+9,sh[1]+16),(sh[0]+20-lean*.2,sh[1]+86),(sh[0]-lean*.25,sh[1]+112),(sh[0]-20-lean*.25,sh[1]+86)],GOLD,6)
     if scarf:
         rr(c,sh[0]-46,sh[1]-34,92,36,18,scarf,7); rr(c,sh[0]+14,sh[1]-12,30,86,12,scarf,7)
     c.save(); c.translate(*hd); c.rotate(headtilt)
+    if tie:
+        c.translate(0,-8); (kopf_kasse if STYLE=='kasse' else kopf_schnauz)(c,t,face,look,blink and (t*0.37+x*.001)%1<.035); c.restore(); c.restore(); return
     circ(c,0,0,100,body,9)
     # face
     lx,ly=look[0]*20,look[1]*16
